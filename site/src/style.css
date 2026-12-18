@@ -153,16 +153,45 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
   justify-content: center;
   gap: 0.32em;
 }
+.nb-slot {
+  position: relative;
+  display: inline-block;
+  padding: 0.05em 0.62em;
+  background: var(--slot-tint);
+  border-radius: 4px;
+  color: var(--brace);
+  font-family: var(--f-display);
+  font-size: 0.92em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.nb-slot::before, .nb-slot::after {
+  content: "\27E8";
+  position: absolute;
+  top: 50%;
+  left: 0.12em;
+  transform: translateY(-54%);
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: 0.95em;
+  line-height: 1;
+  color: var(--brace);
+}
+.nb-slot::after { content: "\27E9"; left: auto; right: 0.12em; }
 .news-bar a {
-  color: var(--hl);
+  color: var(--ink);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--slot-line);
   text-underline-offset: 3px;
   text-decoration-thickness: 1.5px;
+  transition: color .15s, text-decoration-color .15s;
 }
-.news-bar a:hover { opacity: 0.82; }
-.news-bar b { font-weight: 700; color: var(--hl); }
+.news-bar a:hover {
+  color: var(--hl);
+  text-decoration-color: currentColor;
+}
 .nb-sep { color: var(--faint); font-weight: 400; opacity: 0.65; }
 .flag-svg {
   display: inline-block;
